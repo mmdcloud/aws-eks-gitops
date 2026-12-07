@@ -1,0 +1,32 @@
+server:
+  port: ${SERVER_PORT:8084}
+
+spring:
+  application:
+    name: order-service
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://postgres:5432/order_db}
+    username: ${SPRING_DATASOURCE_USERNAME:postgres}
+    password: ${SPRING_DATASOURCE_PASSWORD:postgres}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  rabbitmq:
+    host: ${RABBITMQ_HOST:rabbitmq}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USER:guest}
+    password: ${RABBITMQ_PASSWORD:guest}
+
+services:
+  cart-url: ${CART_SERVICE_URL:http://cart-service:8083}
+  pricing-url: ${PRICING_SERVICE_URL:http://pricing-eta-service:8087}
+  payment-url: ${PAYMENT_SERVICE_URL:http://payment-service:8085}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

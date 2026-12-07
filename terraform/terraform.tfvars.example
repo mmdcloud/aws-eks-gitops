@@ -1,0 +1,26 @@
+# Example Terraform Variable Values for EKS GitOps
+# Copy this file to terraform.tfvars and customize for your environment:
+# cp terraform.tfvars.example terraform.tfvars
+
+aws_region   = "us-east-1"
+environment  = "production"
+cluster_name = "prod-eks-core"
+
+# Replace with your actual authorized public IP (e.g., curl -s https://checkip.amazonaws.com)
+allowed_cidr_blocks = [
+  "122.167.117.6/32"
+]
+
+# Cost Optimization Settings
+single_nat_gateway     = true
+node_instance_types    = ["t3.large", "t3a.large"]
+node_capacity_type     = "SPOT"
+node_desired_size      = 2
+node_min_size          = 1
+node_max_size          = 3
+node_disk_size         = 20
+enable_cluster_logging = false
+
+# IAM Principals granted cluster admin access (IAM User / Role ARNs)
+admin_principal_arns = []
+

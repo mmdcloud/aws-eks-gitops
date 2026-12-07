@@ -1,0 +1,44 @@
+name: Kubernetes Manifests & GitOps Validation
+
+on:
+  pull_request:
+    paths:
+      - "gitops/**"
+  push:
+    branches:
+      - main
+    paths:
+      - "gitops/**"
+
+jobs:
+  validate-kustomize:
+    name: Validate Kustomize Overlays
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Kubectl
+        uses: azure/setup-kubectl@v4
+        with:
+          version: "v1.31.0"
+
+      - name: Validate GitOps Core
+        run: kubectl kustomize gitops/core/ > /dev/null
+
+      - name: Validate GitOps Platform
+        run: kubectl kustomize gitops/platform/ > /dev/null
+
+      - name: Validate App Base
+        run: kubectl kustomize gitops/apps/base/ > /dev/null
+
+      - name: Validate App Dev Overlay
+        run: kubectl kustomize gitops/apps/overlays/dev/ > /dev/null
+
+      - name: Validate App Staging Overlay
+        run: kubectl kustomize gitops/apps/overlays/staging/ > /dev/null
+
+      - name: Validate App Production Overlay
+        run: kubectl kustomize gitops/apps/overlays/production/ > /dev/null
+
